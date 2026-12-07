@@ -111,7 +111,7 @@
       ((parrot? animal) (run-over-parrot animal)))))
 
 ; Eine Liste ist eins folgenden:
-; - die leere Liste
+; - die leere Liste  -ODER-
 ; - eine Cons-Liste bestehend aus erstem Element und Rest-Liste
 ;                                                         ^^^^^
 (define list-of-numbers
@@ -137,3 +137,15 @@
 (define list3         (cons 2 (cons 5 (cons 7 empty))))
 ; 4elementige Liste: 3 2 5 7
 (define list4 (cons 3 list3))
+
+; Liste aufsummieren
+(: list-sum (list-of-numbers -> number))
+
+(check-expect (list-sum list4)
+              17)
+
+(define list-sum
+  (lambda (list)
+    (cond
+      ((empty? list) ...)
+      ((cons? list) ...))))
