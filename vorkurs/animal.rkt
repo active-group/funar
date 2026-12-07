@@ -200,6 +200,10 @@
 ; - Unterschiede durch (abstrakte) Namen ersetzen
 ; - Namen in lambda aufnehmen, an rekursive Aufrufe denken
 
+(check-expect (extract even? list4)
+              (cons 2 empty))
+(check-expect (extract odd? list4)
+              (cons 3 (cons 5 (cons 7 empty))))
 (define extract
   (lambda (p? list)
     (cond
