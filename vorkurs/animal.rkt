@@ -6,15 +6,18 @@
 (define animal
   (signature (mixed dillo parrot)))
 
+
 ; Gürteltier hat folgende Eigenschaften:
 ; - lebendig?  -UND-
 ; - Gewicht
 (define-record dillo
   make-dillo
+  dillo? ; Prädikat
   (dillo-alive? boolean)
   (dillo-weight number))
 
 (: make-dillo (boolean number -> dillo))
+(: dillo? (any -> boolean))
 
 ; lebendiges Gürteltier, 10kg
 (define dillo1 (make-dillo #t 10))
@@ -66,6 +69,7 @@
 ; - Gewicht
 (define-record parrot
   make-parrot
+  parrot?
   (parrot-sentence string)
   (parrot-weight number))
 
@@ -83,3 +87,19 @@
 (define run-over-parrot
   (lambda (parrot)
     (make-parrot "" (parrot-weight parrot))))
+
+#|
+; Tier überfahren
+(: run-over-animal (animal -> animal))
+
+(check-expect (run-over-animal dillo1)
+              (make-dillo #f 10))
+(check-expect (run-over-animal parrot)
+              (make-parrot "" 1))
+
+(define run-over-animal
+  (lambda (animal)
+    (cond
+      (... ...)
+      (... ...))))
+|#
