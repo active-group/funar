@@ -29,6 +29,7 @@
 ; Kurzbeschreibung:
 ; quadratisches Kachelmuster aus 2 Bildern zusammensetzen
 
+; Signatur-Deklaration
 (: tile (image image -> image))
 
 (define tile
