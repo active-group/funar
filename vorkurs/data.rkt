@@ -91,3 +91,5 @@ record Time(int hour, int minute) {}
   make-mittagessen
   (mittagessen-hour natural)
   (mittagessen-minute natural))
+
+; Aus Minuten-seit-Mitternacht die Uhrzeit machen
