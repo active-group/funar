@@ -128,3 +128,12 @@
   cons?
   (first number)
   (rest list-of-numbers))
+
+; 1elementige Liste: 5
+(define list1 (cons 5 empty))
+; 2elementige Liste: 2 5
+(define list2 (cons 2 (cons 5 empty)))
+; 3elementige Liste:   2 5 7
+(define list3         (cons 2 (cons 5 (cons 7 empty))))
+; 4elementige Liste: 3 2 5 7
+(define list4 (cons 3 list3))
