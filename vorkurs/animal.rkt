@@ -204,7 +204,9 @@
 ; - ggf. umbenennen, an rekursive Aufrufe denken
 ; - Unterschiede durch (abstrakte) Namen ersetzen
 ; - Namen in lambda aufnehmen, an rekursive Aufrufe denken
-(: extract ((number -> boolean) list-of-numbers -> list-of-numbers))
+;(: extract ((number -> boolean) list-of-numbers -> list-of-numbers))
+; %element: Signaturvariable
+(: extract ((%element -> boolean) (list-of %element) -> (list-of %element)))
 
 (check-expect (extract even? list4)
               (cons 2 empty))
