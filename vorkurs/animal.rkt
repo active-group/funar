@@ -123,10 +123,10 @@
 ; Eine Cons-Liste besteht aus:
 ; - erstes Element  -UND-
 ; - Rest-Liste
-(define-record cons-list
+(define-record (cons-list-of element) ; macht im Hintergrund lambda
   cons
   cons?
-  (first number)
+  (first element)
   (rest list-of-numbers))
 
 ; 1elementige Liste: 5
