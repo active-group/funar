@@ -103,8 +103,15 @@
       ((dillo? animal) ...)
       ((parrot? animal) ...))))
 
+
 (define run-over-animal
   (lambda (animal)
     (cond
       ((dillo? animal) (run-over-dillo animal))
       ((parrot? animal) (run-over-parrot animal)))))
+
+; Eine Liste ist eins folgenden:
+; - die leere Liste
+; - eine Cons-Liste bestehend aus erstem Element und Rest-Liste
+
+(define-singleton empty-list empty empty?
