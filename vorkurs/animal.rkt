@@ -178,4 +178,17 @@
        (* (first list)
           (list-product (rest list)))))))
 
-; Aus Liste alle geraden extrahieren
+; Aus Liste alle ungeraden Zahlen extrahieren
+(: extract-odds (list-of-numbers -> list-of-numbers))
+
+(check-expect (extract-odds list4)
+              (cons 3 (cons 5 (cons 7 empty))))
+
+(define extract-odds
+  (lambda (list)
+    (cond
+      ((empty? list) empty)
+      ((cons? list)
+       (if (odd? (first list))
+           (cons (first list) (extract-odds (rest list)))
+           (extract-odds (rest list)))))))
