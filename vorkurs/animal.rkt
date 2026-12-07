@@ -115,7 +115,7 @@
 ; - eine Cons-Liste bestehend aus erstem Element und Rest-Liste
 ;                                                         ^^^^^
 (define list-of
-  (lambda (element)
+  (lambda (element) ; Signatur
     (signature (mixed empty-list
                       (cons-list-of element)))))
 
