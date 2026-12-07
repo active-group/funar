@@ -68,4 +68,26 @@ record Time(int hour, int minute) {}
 ; 14:07
 (define time2 (make-time 14 07))
 
-; Minuten sind seit Mitternacht vergangen
+; Minuten seit Mitternacht
+(: msm (time -> natural))
+
+(check-expect (msm time1)
+              693)
+(check-expect (msm time2)
+              847)
+
+; Schablone
+#;(define msm
+  (lambda (time)
+    ... (time-hour time) ...
+    ... (time-minute time) ...))
+
+(define msm
+  (lambda (time)
+   (+ (* 60 (time-hour time))
+      (time-minute time))))
+
+(define-record mittagessen
+  make-mittagessen
+  (mittagessen-hour natural)
+  (mittagessen-minute natural))
