@@ -19,6 +19,28 @@
 (check-expect (cute? "snake")
               #f)
 
-(define cute?
+; Gerüst
+#;(define cute?
   (lambda (pet)
     ...))
+
+; Schablone
+#;(define cute?
+  (lambda (pet)
+    ; Verzweigung
+    (cond
+      ; 1 Zweig pro Fall
+      ; (<Bedingung> <Ergebnis>)
+      ((equal? pet "dog") ...)
+      ((equal? pet "cat") ...)
+      ((equal? pet "snake") ...))))
+
+(define cute?
+  (lambda (pet)
+    ; Verzweigung
+    (cond
+      ; 1 Zweig pro Fall
+      ; (<Bedingung> <Ergebnis>)
+      ((equal? pet "dog") #t)
+      ((equal? pet "cat") #t)
+      ((equal? pet "snake") #f))))
