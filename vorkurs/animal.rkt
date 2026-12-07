@@ -139,8 +139,10 @@
 ; 4elementige Liste: 3 2 5 7
 (define list4 (cons 3 list3))
 
+(define list-of-numbers (signature (list-of number)))
+
 ; Liste aufsummieren
-(: list-sum (list-of-numbers -> number))
+(: list-sum ((list-of number) -> number))
 
 (check-expect (list-sum list4)
               17)
