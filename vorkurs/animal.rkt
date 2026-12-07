@@ -51,7 +51,7 @@
   (lambda (dillo amount)
     (define alive? (dillo-alive? dillo))
     (define weight (dillo-weight dillo))
-    (make-dillo alive
+    (make-dillo alive?
                 (if alive?
                     (+ weight amount)
                     weight))))
