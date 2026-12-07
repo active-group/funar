@@ -114,6 +114,8 @@
 ; - die leere Liste  -ODER-
 ; - eine Cons-Liste bestehend aus erstem Element und Rest-Liste
 ;                                                         ^^^^^
+(: list-of (signature -> signature))
+
 (define list-of
   (lambda (element) ; element ist Signatur
     (signature (mixed empty-list
