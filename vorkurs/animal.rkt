@@ -177,3 +177,5 @@
       ((cons? list)
        (* (first list)
           (list-product (rest list)))))))
+
+; Aus Liste alle geraden extrahieren
