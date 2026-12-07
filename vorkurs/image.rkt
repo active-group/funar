@@ -1,2 +1,8 @@
 #lang deinprogramm/sdp/beginner
-(define x (+ 23 (* 2 21)))
+(require deinprogramm/sdp/image)
+  
+(define x
+  (+ 23
+     (* 2 21)))
+
+(* x 2)
