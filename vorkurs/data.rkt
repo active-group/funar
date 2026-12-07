@@ -50,10 +50,14 @@
 ; - Minute
 ; zusammengesetzte Daten
 ; Produkt
-(define-record time
+(define-record time ; Signatur
   make-time ; Konstruktor
-  (time-hour natural)
+  (time-hour natural) ; Selektor, "Getter-Funktion"
   (time-minute natural))
+
+#|
+record Time(int hour, int minute) {}
+|#
 
 (: make-time (natural natural -> time))
 (: time-hour (time -> natural))
@@ -63,3 +67,5 @@
 (define time1 (make-time 11 33))
 ; 14:07
 (define time2 (make-time 14 07))
+
+; Minuten sind seit Mitternacht vergangen
