@@ -56,6 +56,8 @@
   (time-minute natural))
 
 (: make-time (natural natural -> time))
+(: time-hour (time -> natural))
+(: time-minute (time -> natural))
 
 ; 11 Uhr 33 Minuten
 (define time1 (make-time 11 33))
