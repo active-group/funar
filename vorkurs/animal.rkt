@@ -93,7 +93,7 @@
 
 (check-expect (run-over-animal dillo1)
               (make-dillo #f 10))
-(check-expect (run-over-animal parrot)
+(check-expect (run-over-animal parrot1)
               (make-parrot "" 1))
 
 ; Schablone:
