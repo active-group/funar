@@ -144,8 +144,36 @@
 (check-expect (list-sum list4)
               17)
 
-(define list-sum
+; Schablone:
+#;(define list-sum
   (lambda (list)
     (cond
       ((empty? list) ...)
-      ((cons? list) ...))))
+      ((cons? list)
+       ...
+       (first list)
+       (list-sum (rest list))
+       ...
+       ))))
+
+(define list-sum
+  (lambda (list)
+    (cond
+      ((empty? list) 0) ; "das neutrale Element der Gruppe der ganzen Zahlen"
+      ((cons? list)
+       (+ (first list)
+          (list-sum (rest list)))))))
+
+; Liste aufmultiplizieren
+(: list-product (list-of-numbers -> number))
+
+(check-expect (list-product list4)
+              210)
+
+(define list-product
+  (lambda (list)
+    (cond
+      ((empty? list) 1)
+      ((cons? list)
+       (* (first list)
+          (list-product (rest list)))))))
