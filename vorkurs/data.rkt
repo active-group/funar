@@ -44,3 +44,13 @@
       ((equal? pet "dog") #t)
       ((equal? pet "cat") #t)
       ((equal? pet "snake") #f))))
+
+; Uhrzeit hat folgende Eigenschaften / besteht aus:
+; - Stunde   -UND-
+; - Minute
+; zusammengesetzte Daten
+; Produkt
+(define-record time
+  make-time ; Konstruktor
+  (time-hour natural)
+  (time-minute natural))
