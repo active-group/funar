@@ -223,3 +223,20 @@
            (extract p? (rest list)))))))
 
 (define dillos (cons dillo1 (cons dillo2 empty)))
+
+; Alle Tiere überfahren
+(: run-over-animals ((list-of animal) -> (list-of animal)))
+
+(check-expect (run-over-animals dillos)
+              (cons (run-over-animal dillo1)
+                    (cons (run-over-animal dillo2)
+                          empty)))
+
+(define run-over-animals
+  (lambda (list)
+    (cond
+      ((empty? list) empty)
+      ((cons? list)
+       (cons
+        (run-over-animal (first list))
+        (run-over-animals (rest list)))))))
