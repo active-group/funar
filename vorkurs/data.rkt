@@ -54,3 +54,10 @@
   make-time ; Konstruktor
   (time-hour natural)
   (time-minute natural))
+
+(: make-time (natural natural -> time))
+
+; 11 Uhr 33 Minuten
+(define time1 (make-time 11 33))
+; 14:07
+(define time2 (make-time 14 07))
