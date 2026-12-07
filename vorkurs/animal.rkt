@@ -192,3 +192,19 @@
        (if (odd? (first list))
            (cons (first list) (extract-odds (rest list)))
            (extract-odds (rest list)))))))
+
+; Abstraktion:
+; - 2 ähnliche Codestellen
+; - kopieren (letztes Mal)
+; - ggf. umbenennen, an rekursive Aufrufe denken
+; - Unterschiede durch (abstrakte) Namen ersetzen
+; - Namen in lambda aufnehmen, an rekursive Aufrufe denken
+
+(define extract
+  (lambda (p? list)
+    (cond
+      ((empty? list) empty)
+      ((cons? list)
+       (if (p? (first list))
+           (cons (first list) (extract p? (rest list)))
+           (extract p? (rest list)))))))
