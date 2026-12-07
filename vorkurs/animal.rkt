@@ -1,7 +1,8 @@
 #lang deinprogramm/sdp/beginner
 ; Tier (auf dem texanischen Highway) ist eins der folgenden:
 ; - Gürteltier -ODER-
-; - Papagei 
+; - Papagei
+; Fallunterscheidung
 
 ; Gürteltier hat folgende Eigenschaften:
 ; - lebendig?  -UND-
@@ -57,3 +58,26 @@
                 (if alive?
                     (+ weight amount)
                     weight))))
+
+; Papagei hat folgende Eigenschaften:
+; - Satz    -UND-
+; - Gewicht
+(define-record parrot
+  make-parrot
+  (parrot-sentence string)
+  (parrot-weight number))
+
+; Begrüßungs-Papagei, 1kg
+(define parrot1 (make-parrot "Welcome!" 1))
+; Verabschiedungs-Papagei, 2kg
+(define parrot2 (make-parrot "Au revoir!" 2))
+
+; Papagei überfahren
+(: run-over-parrot (parrot -> parrot))
+
+(check-expect (run-over-parrot parrot1)
+              (make-parrot "" 1))
+
+(define run-over-parrot
+  (lambda (parrot)
+    (make-parrot "" (parrot-weight parrot))))
