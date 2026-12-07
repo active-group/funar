@@ -64,3 +64,5 @@ int y;
 }
 
 |#
+(check-expect (< 1 2)
+              #t)
