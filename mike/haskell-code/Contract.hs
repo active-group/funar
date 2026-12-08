@@ -6,8 +6,8 @@ Zero-Bond / zero-coupon bond
 "Ich bekomme am 24.12.2026 100€."
 
 Beispiel in "atomare Bestandteile" zerlegen, z.B. entlang der Attribute:
-- Währung: "Ich bekomme jetzt 1€."
-- Betrag
+- Währung: "Ich bekomme jetzt   1€."
+- Betrag:  "Ich bekomme jetzt 100€."
 - Datum
 
 -}
@@ -43,4 +43,31 @@ zcb1 :: Contract
 zcb1 = ZeroCouponBond xmas 100 EUR
 -}
 
-data Contract = Foo
+data Contract =
+    One Currency
+  | Multiple Amount Contract 
+  | Timed Date Contract
+    deriving Show
+
+-- "Ich bekomme 1E jetzt."
+c1 :: Contract
+c1 = One EUR
+
+-- "Ich bekomme 100€ jetzt."
+c2 :: Contract
+c2 = Multiple 100 (One EUR)
+
+-- "Ich bekomme jetzt 2000€."
+c3 :: Contract
+c3 = Multiple 20 (Multiple 100 (One EUR))
+
+-- "Ich bekomme Weihnachten 100€."
+c4 :: Contract
+c4 = Timed xmas (Multiple 100 (One EUR))
+
+zeroCouponBond :: Date -> Amount -> Currency -> Contract
+zeroCouponBond date amount currency =
+    Timed date (Multiple amount (One currency))
+
+zcb1 :: Contract
+zcb1 = zeroCouponBond xmas 100 EUR
