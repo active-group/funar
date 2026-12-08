@@ -119,7 +119,6 @@ runOverAnimal :: Animal -> Animal
 
 -- >>> runOverAnimal dillo1
 -- MkDillo {dilloLiveness = Dead, dilloWeight = 10}
-
 -- >>> runOverAnimal parrot1
 -- MkParrot "" 1
 runOverAnimal (MkDillo _ weight) = MkDillo Dead weight
