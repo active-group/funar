@@ -30,7 +30,9 @@
              (cons (first list) acc))))))
 
 ; JVM: auch bei tail calls wird Stack-Platz verbraucht
-; Scala: @tailrec -> Schleife
+; "keine proper tail calls"
+; Scala: @tailrec -> Schleife, Kotlin: tailrec
+; Clojure: loop
 
 
 ; Element hinten an Liste anhängen
