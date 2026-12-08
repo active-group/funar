@@ -25,6 +25,9 @@ doublePlus x =
 doubleTimes :: Integer -> Integer -> Integer
 doubleTimes = \ x -> \ y -> x * 2 * y 
 
+doubleTimes' :: (Integer, Integer) -> Integer
+doubleTimes'(x, y) = x * 2 * y
+
 -- Haustier ist eins der folgenden:
 -- - Hund -ODER-
 -- - Katze -ODER-
@@ -148,8 +151,22 @@ feedAnimal (MkParrot sentence weight) amount =
 
 -- swap f = \ weight -> \ animal -> f animal weight
 -- Typvariablen
+-- eingebaut als flip
 swap :: (a -> b -> c) -> (b -> a -> c)
 swap f b a = f a b
+
+-- entdeckt:
+-- - Haskell Curry
+-- - Moses Schönfinkel (Ukraine)
+
+-- eingebaut als uncurry
+entschönfinkeln :: (a -> b -> c) -> ((a, b) -> c)
+-- tuplify f = \(a, b) -> f a b
+entschönfinkeln f (a, b) = f a b
+
+-- eingebaut als curry
+schönfinkeln :: ((a, b) -> c) -> (a -> b -> c)
+schönfinkeln f = \ a -> \ b -> f (a, b)
 
 -- "Geometric Region Server"
 
