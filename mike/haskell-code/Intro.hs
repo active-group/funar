@@ -145,4 +145,5 @@ feedAnimal (MkParrot sentence weight) amount =
 
 -- Inputs vertauschen
 swap :: (Animal -> Weight -> Animal) -> (Weight -> Animal -> Animal)
+
 swap f = \ weight -> \ animal -> f animal weight
