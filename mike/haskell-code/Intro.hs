@@ -135,10 +135,14 @@ runOverAnimal (MkParrot _ weight) = MkParrot "" weight
 -- MkDillo {dilloLiveness = Dead, dilloWeight = 8}
 -- >>> feedAnimal parrot1 5
 -- MkParrot "Welcome!" 6
-feedAnimal :: Animal -> (Weight -> Animal)
+feedAnimal :: Animal -> Weight -> Animal
 feedAnimal dillo@(MkDillo liveness weight) amount = -- Alias-Pattern
     case liveness of
         Alive -> MkDillo Alive (weight + amount)
         Dead -> dillo --  MkDillo liveness weight
 feedAnimal (MkParrot sentence weight) amount =
     MkParrot sentence (weight + amount)
+
+-- Inputs vertauschen
+swap :: (Animal -> Weight -> Animal) -> (Weight -> Animal -> Animal)
+swap f = \ weight -> \ animal -> f animal weight
