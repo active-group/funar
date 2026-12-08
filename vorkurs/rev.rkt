@@ -11,9 +11,24 @@
     (cond
       ((empty? list) empty)
       ((cons? list)
-       (add-element
+       (add-element ; Kontext (des Aufrufs von rev)
         (rev (rest list))
         (first list))))))
+
+(: rev2 ((list-of %a) (list-of %a) -> (list-of %a)))
+;                     ^^^^^^^^^^^^ Zwischenergebnis
+
+(check-expect (rev2 (list 1 2 3 4) empty)
+              (list 4 3 2 1))
+
+(define rev2
+  (lambda (list acc)
+    (cond
+      ((empty? list) acc)
+      ((cons? list)
+       (rev2 (rest list)
+             (cons (first list) acc))))))
+
 
 ; Element hinten an Liste anhängen
 (: add-element ((list-of %a) %a -> (list-of %a)))
