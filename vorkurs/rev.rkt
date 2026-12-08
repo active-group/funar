@@ -30,6 +30,7 @@
              (cons (first list) acc))))))
 
 ; JVM: auch bei tail calls wird Stack-Platz verbraucht
+; Scala: @tailrec -> Schleife
 
 
 ; Element hinten an Liste anhängen
