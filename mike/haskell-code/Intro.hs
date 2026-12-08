@@ -225,3 +225,29 @@ within (MkSquare (MkPoint squareX squareY) sideLength) (MkPoint x y) =
         && ((y >= squareY) && (y <= rightTopY))
 within (MkOverlap shape1 shape2) point =
   within shape1 point || within shape2 point
+
+-- Liste ist eins der folgenden:
+-- - die leere Liste   []
+-- - eine Cons-Liste   :
+
+list1 :: [Integer]
+list1 = 5 : []
+
+list2 :: [Integer]
+list2 = 2 : 5 : []
+
+list3 :: [Integer]
+list3 = [3, 2, 5]
+
+-- Liste aufsummieren
+listSum :: [Integer] -> Integer
+
+-- >>> listSum list3
+-- 10
+
+listSum [] = 0
+listSum (first : rest) = first + listSum rest
+
+listMap :: (a -> b) -> [a] -> [b]
+listMap f [] = []
+listMap f (x:xs) = (f x) : (listMap f xs)
