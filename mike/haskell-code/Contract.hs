@@ -8,8 +8,10 @@ Zero-Bond / zero-coupon bond
 Beispiel in "atomare Bestandteile" zerlegen, z.B. entlang der Attribute:
 - Währung: "Ich bekomme jetzt   1€."
 - Betrag:  "Ich bekomme jetzt 100€."
-- Datum
+- Datum: ...
 
+Currency Swap:
+Weihnachten bekomme ich 100€ UND bezahle 100CHF.
 -}
 
 data Date = MkDate String
@@ -47,7 +49,9 @@ data Contract =
     One Currency
   | Multiple Amount Contract 
   | Timed Date Contract
-    deriving Show
+  | And Contract Contract
+  | Inverse Contract
+  deriving Show
 
 -- "Ich bekomme 1E jetzt."
 c1 :: Contract
@@ -71,3 +75,10 @@ zeroCouponBond date amount currency =
 
 zcb1 :: Contract
 zcb1 = zeroCouponBond xmas 100 EUR
+
+-- "Ich bezahle 100CHF jetzt."
+c5 :: Contract
+c5 = Inverse (Multiple 100 (One CHF))
+
+-- "Ich bekomme 100CHF jetzt."
+c6 = Inverse c5
