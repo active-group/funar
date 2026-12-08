@@ -261,13 +261,13 @@
               210)
 
 (define list-fold
-  (lambda (one list)
+  (lambda (fun one list)
     (cond
       ((empty? list) one)
       ((cons? list)
        (fun
         (first list)
-        (list-fold one (rest list)))))))
+        (list-fold fun one (rest list)))))))
       
 
 
