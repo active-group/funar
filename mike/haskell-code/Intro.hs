@@ -61,3 +61,14 @@ data Liveness = Alive | Dead
 
 -- Typ-Alias
 type Weight = Integer
+
+data Dillo =
+    MkDillo {
+        dilloLiveness :: Liveness,
+        dilloWeight :: Weight
+    }
+    deriving Show
+
+-- lebendiges Gürteltier, 10kg
+dillo1 :: Dillo
+dillo1 = MkDillo { dilloLiveness = Alive, dilloWeight = 10 }
