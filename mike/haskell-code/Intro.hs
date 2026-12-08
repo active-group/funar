@@ -1,3 +1,48 @@
 {-# LANGUAGE InstanceSigs #-}
 module Intro where
 
+x :: Integer
+x = 23 + 42
+
+y :: Integer
+y = x * 2
+
+-- Zahl verdoppelt
+double :: Integer -> Integer
+
+-- >>> double 23
+-- 46
+
+-- double = \ x -> x * 2
+double x = x * 2
+
+doublePlus :: Integer -> Integer
+doublePlus x =
+ let d = x * 2
+     q = d + d
+ in d + q + x
+
+-- Haustier ist eins der folgenden:
+-- - Hund -ODER-
+-- - Katze -ODER-
+-- - Schlange
+-- neuer Typ:
+data Pet =
+    Dog
+  | Cat
+  | Snake
+  deriving Show
+
+-- Ist Haustier niedlich?
+isCute :: Pet -> Bool
+
+-- >>> isCute Dog
+-- True
+-- >>> isCute Snake
+-- False
+
+isCute pet =
+    case pet of
+        Dog -> True
+        Cat -> True
+        Snake -> False
