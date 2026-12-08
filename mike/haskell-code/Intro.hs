@@ -62,6 +62,7 @@ data Liveness = Alive | Dead
 -- Typ-Alias
 type Weight = Integer
 
+{-
 data Dillo =
     MkDillo {
         dilloLiveness :: Liveness,
@@ -90,4 +91,31 @@ runOverDillo :: Dillo -> Dillo
 
 -- runOverDillo dillo =
 --    MkDillo { dilloLiveness = Dead, dilloWeight = dilloWeight dillo }
-runOverDillo dillo = MkDillo Dead (dilloWeight dillo)
+-- runOverDillo dillo = MkDillo Dead (dilloWeight dillo)
+-- runOverDillo (MkDillo { dilloLiveness = l, dilloWeight = w}) = MkDillo Dead w
+-- runOverDillo (MkDillo _ weight) = MkDillo Dead weight
+-- functional update:
+runOverDillo dillo = dillo { dilloLiveness = Dead }
+-}
+
+-- algebraischer Datentyp
+data Animal =
+    MkDillo { dilloLiveness :: Liveness, dilloWeight :: Weight }
+  | MkParrot String Weight
+  deriving Show
+
+dillo1 :: Animal
+dillo1 = MkDillo { dilloLiveness = Alive, dilloWeight = 10 }
+
+dillo2 :: Animal
+dillo2 = MkDillo Dead 8
+
+parrot1 :: Animal
+parrot1 = MkParrot "Welcome!" 1
+
+-- Tier überfahren
+runOverAnimal :: Animal -> Animal
+-- 1 Gleichung pro Fall, jede Gleichung muß Konstruktor erwähnen
+
+runOverAnimal (MkDillo _ weight) = MkDillo Dead weight
+runOverAnimal (MkParrot _ weight) = MkParrot "" weight
