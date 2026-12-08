@@ -84,3 +84,13 @@ c5 = Inverse (Multiple 100 (One CHF))
 -- "Ich bekomme 100CHF jetzt."
 c6 :: Contract
 c6 = Inverse c5
+
+data Direction = Long | Short
+  deriving Show
+
+data Payment = MkPayment Date Direction Amount Currency
+  deriving Show
+
+-- Semantik
+-- Zahlungen bis zum Datum, "heute"
+semantics :: Contract -> Date -> ([Payment], Contract)
