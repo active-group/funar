@@ -1,8 +1,12 @@
 module Contract where
 
 {-
+Einfaches Beispiel:
 Zero-Bond / zero-coupon bond
 "Ich bekomme am 24.12.2026 100€."
+
+Beispiel in "atomare Bestandteile" zerlegen
+
 -}
 
 data Date = MkDate String
@@ -26,6 +30,7 @@ type Amount = Double
 data Currency = EUR | USD | YEN | GBP | CHF
   deriving Show
 
+{-
 data Contract =
     ZeroCouponBond Date Amount Currency
     deriving Show
@@ -33,3 +38,4 @@ data Contract =
 -- "Ich bekomme Weihnachten 100€"
 zcb1 :: Contract
 zcb1 = ZeroCouponBond xmas 100 EUR
+-}
