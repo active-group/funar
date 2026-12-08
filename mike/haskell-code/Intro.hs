@@ -22,6 +22,9 @@ doublePlus x =
      q = d + d
  in d + q + x
 
+doubleTimes :: Integer -> Integer -> Integer
+doubleTimes = \ x -> \ y -> x * 2 * y 
+
 -- Haustier ist eins der folgenden:
 -- - Hund -ODER-
 -- - Katze -ODER-
@@ -132,9 +135,10 @@ runOverAnimal (MkParrot _ weight) = MkParrot "" weight
 -- MkDillo {dilloLiveness = Dead, dilloWeight = 8}
 -- >>> feedAnimal parrot1 5
 -- MkParrot "Welcome!" 6
+feedAnimal :: Animal -> (Weight -> Animal)
 feedAnimal dillo@(MkDillo liveness weight) amount = -- Alias-Pattern
     case liveness of
         Alive -> MkDillo Alive (weight + amount)
-        Dead -> MkDillo liveness weight
+        Dead -> dillo --  MkDillo liveness weight
 feedAnimal (MkParrot sentence weight) amount =
     MkParrot sentence (weight + amount)
