@@ -5,7 +5,10 @@ Einfaches Beispiel:
 Zero-Bond / zero-coupon bond
 "Ich bekomme am 24.12.2026 100€."
 
-Beispiel in "atomare Bestandteile" zerlegen
+Beispiel in "atomare Bestandteile" zerlegen, z.B. entlang der Attribute:
+- Währung: "Ich bekomme jetzt 1€."
+- Betrag
+- Datum
 
 -}
 
@@ -39,3 +42,5 @@ data Contract =
 zcb1 :: Contract
 zcb1 = ZeroCouponBond xmas 100 EUR
 -}
+
+data Contract = Foo
