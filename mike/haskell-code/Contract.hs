@@ -81,4 +81,5 @@ c5 :: Contract
 c5 = Inverse (Multiple 100 (One CHF))
 
 -- "Ich bekomme 100CHF jetzt."
+c6 :: Contract
 c6 = Inverse c5
