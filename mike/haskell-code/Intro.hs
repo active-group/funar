@@ -117,5 +117,10 @@ parrot1 = MkParrot "Welcome!" 1
 runOverAnimal :: Animal -> Animal
 -- 1 Gleichung pro Fall, jede Gleichung muß Konstruktor erwähnen
 
+-- >>> runOverAnimal dillo1
+-- MkDillo {dilloLiveness = Dead, dilloWeight = 10}
+
+-- >>> runOverAnimal parrot1
+-- MkParrot "" 1
 runOverAnimal (MkDillo _ weight) = MkDillo Dead weight
 runOverAnimal (MkParrot _ weight) = MkParrot "" weight
