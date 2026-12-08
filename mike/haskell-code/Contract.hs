@@ -46,7 +46,8 @@ zcb1 = ZeroCouponBond xmas 100 EUR
 -}
 
 data Contract =
-    One Currency
+    Zero
+  | One Currency
   | Multiple Amount Contract 
   | Timed Date Contract
   | And Contract Contract
