@@ -251,3 +251,27 @@
        (cons
         (f (first list))
         (list-map f (rest list)))))))
+
+; Liste "zusammenfalten"
+(: list-fold ((%a %b -> %b) %b (list-of %a) -> %b))
+
+(check-expect (list-fold + 0 list4)
+              17)
+(check-expect (list-fold * 1 list4)
+              210)
+
+(define list-fold
+  (lambda (one list)
+    (cond
+      ((empty? list) one)
+      ((cons? list)
+       (fun
+        (first list)
+        (list-fold one (rest list)))))))
+      
+
+
+
+
+
+
