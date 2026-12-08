@@ -26,7 +26,7 @@
     (cond
       ((empty? list) acc)
       ((cons? list)
-       (rev2 (rest list)
+       (rev2 (rest list) ; kein Kontext: tail call, endrekursiver Aufruf
              (cons (first list) acc))))))
 
 
