@@ -59,4 +59,5 @@ isCute Snake = False
 data Liveness = Alive | Dead
   deriving Show
 
-
+-- Typ-Alias
+type Weight = Integer
