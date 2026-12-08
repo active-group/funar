@@ -150,3 +150,14 @@ feedAnimal (MkParrot sentence weight) amount =
 -- Typvariablen
 swap :: (a -> b -> c) -> (b -> a -> c)
 swap f b a = f a b
+
+-- "Geometric Region Server"
+
+-- Eine Figur ("Shape") ist eins der folgenden:
+-- - ein Kreis   -ODER-
+-- - ein Quadrat -ODER-
+-- - die Kombination zweier Figuren
+
+-- 1. Datentyp
+-- 2. Funktion, die ermittelt, ob ein Punkt innerhalb oder außerhalb
+--    einer Figur ist
