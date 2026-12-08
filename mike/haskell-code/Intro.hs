@@ -72,3 +72,7 @@ data Dillo =
 -- lebendiges Gürteltier, 10kg
 dillo1 :: Dillo
 dillo1 = MkDillo { dilloLiveness = Alive, dilloWeight = 10 }
+
+-- totes Gürteltier, 8kg
+dillo :: Dillo
+dillo = MkDillo Dead 8
