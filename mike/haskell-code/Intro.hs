@@ -74,5 +74,19 @@ dillo1 :: Dillo
 dillo1 = MkDillo { dilloLiveness = Alive, dilloWeight = 10 }
 
 -- totes Gürteltier, 8kg
-dillo :: Dillo
-dillo = MkDillo Dead 8
+dillo2 :: Dillo
+dillo2 = MkDillo Dead 8
+
+-- >>> dilloLiveness dillo1
+-- Alive
+-- >>> dilloWeight dillo2
+-- 8
+
+-- Gürteltier überfahren
+runOverDillo :: Dillo -> Dillo
+
+-- >>> runOverDillo dillo1
+-- MkDillo {dilloLiveness = Dead, dilloWeight = 10}
+
+runOverDillo dillo =
+    MkDillo { dilloLiveness = Dead, dilloWeight = dilloWeight dillo }
