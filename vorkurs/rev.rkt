@@ -29,6 +29,8 @@
        (rev2 (rest list) ; kein Kontext: tail call, endrekursiver Aufruf
              (cons (first list) acc))))))
 
+; JVM: auch bei tail calls wird Stack-Platz verbraucht
+
 
 ; Element hinten an Liste anhängen
 (: add-element ((list-of %a) %a -> (list-of %a)))
