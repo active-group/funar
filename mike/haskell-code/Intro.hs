@@ -125,9 +125,16 @@ runOverAnimal (MkDillo _ weight) = MkDillo Dead weight
 runOverAnimal (MkParrot _ weight) = MkParrot "" weight
 
 -- Tier füttern
-feedAnimal (MkDillo liveness weight) amount =
+
+-- >>> feedAnimal dillo1 5
+-- MkDillo {dilloLiveness = Alive, dilloWeight = 15}
+-- >>> feedAnimal dillo2 5
+-- MkDillo {dilloLiveness = Dead, dilloWeight = 8}
+-- >>> feedAnimal parrot1 5
+-- MkParrot "Welcome!" 6
+feedAnimal dillo@(MkDillo liveness weight) amount = -- Alias-Pattern
     case liveness of
         Alive -> MkDillo Alive (weight + amount)
-        Dead -> MkDillo Dead weight
+        Dead -> MkDillo liveness weight
 feedAnimal (MkParrot sentence weight) amount =
     MkParrot sentence (weight + amount)
