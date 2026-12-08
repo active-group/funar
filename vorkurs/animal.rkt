@@ -198,6 +198,16 @@
            (cons (first list) (extract-odds (rest list)))
            (extract-odds (rest list)))))))
 
+(define extract-odds2
+  (lambda (list)
+    (list-fold
+     (lambda (first-list rec-call-result)
+       (if (odd? first-list)
+           (cons first-list rec-call-result)
+           rec-call-result))
+     empty
+     list)))
+
 ; Abstraktion:
 ; - 2 ähnliche Codestellen
 ; - kopieren (letztes Mal)
