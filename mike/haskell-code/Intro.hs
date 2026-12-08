@@ -51,3 +51,12 @@ isCute pet =
 isCute Dog = True
 isCute Cat = True
 isCute Snake = False
+
+-- Gürteltier hat folgende Eigenschaften:
+-- - lebendig -ODER- tot?
+-- - Gewicht
+
+data Liveness = Alive | Dead
+  deriving Show
+
+
