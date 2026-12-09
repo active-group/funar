@@ -28,8 +28,7 @@ instance Functor Validated where
 mkCar :: String -> Integer -> Validated Car
 
 -- >>> mkCar "" 1
--- No instance for `Show Car' arising from a use of `evalPrint'
--- In a stmt of an interactive GHCi command: evalPrint it_amZ6v
+-- Invalid ["license plate has wrong length","seat count too low"]
 mkCar l s = validatedMap2 MkCar (validateLicensePlate l) (validateSeatCount s)
 
     {-
