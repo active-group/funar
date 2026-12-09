@@ -40,4 +40,11 @@ p1 = Put "Mike" 100 (\() ->
      Get "Mike" (\y ->
      Return (show (x+y))))))
 
--- runDB :: DB a -> a
+runDB :: DB a -> Map Key Value -> (a, Map Key Value)
+runDB (Get key cont) mp =
+    let value = mp ! key -- "lookup"
+    in runDB (cont value) mp
+runDB (Put key value cont) mp = 
+    let mp' = Map.insert key value mp
+    in runDB (cont ()) mp'
+runDB (Return result) mp = (result, mp)
