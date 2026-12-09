@@ -382,6 +382,10 @@ instance Semigroup Shape where
     op :: Shape -> Shape -> Shape
     op = MkOverlap
 
+instance (Semigroup b, Semigroup c) => Semigroup (b, c) where
+    op :: (b, c) -> (b, c) -> (b, c)
+    op (b1, c1) (b2, c2) = (op b1 b2, op c1 c2)
+
 data Overrunnable a = MkOverrunnable {
     runOver :: a -> a
 }
@@ -398,3 +402,16 @@ class Semigroup a => Monoid a where
 instance Monoid [b] where
     neutral :: [b]
     neutral = []
+
+instance (Monoid b, Monoid c) => Monoid (b, c) where
+    neutral :: (b, c)
+    neutral = (neutral, neutral)
+
+-- >>> op ([1,2,3], [4,5,6]) ([7,8], [9])
+-- ([1,2,3,7,8],[4,5,6,9])
+
+monoidFold :: Monoid b => [b] -> b
+
+--- >>> monoidFold [[1,2,3], [4,5,6], [7,8,9]]
+-- [1,2,3,4,5,6,7,8,9]
+monoidFold list = listFold op neutral list
