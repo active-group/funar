@@ -1,5 +1,7 @@
 module Contract where
 
+import Prelude hiding (and)
+
 {-
 Einfaches Beispiel:
 Zero-Bond / zero-coupon bond
@@ -53,6 +55,8 @@ data Contract =
   | And Contract Contract
   | Inverse Contract
   deriving Show
+
+
 
 -- "Ich bekomme 1E jetzt."
 c1 :: Contract
@@ -134,3 +138,7 @@ multiplyPayment factor (MkPayment date direction amount currency) = (MkPayment d
 -- >>> evaluatePayment (Timed xmas (Multiple 100 (One EUR))) today
 -- MkEvaluatePaymentResult {payments = [], remainingContract = Timed (MkDate "2026-12-24") (Multiple 100.0 (One EUR))}
 
+c7 = And (One EUR) (Timed xmas (One EUR))
+
+-- >>> evaluatePayment c7 today
+-- MkEvaluatePaymentResult {payments = [MkPayment (MkDate "2026-12-08") Long 1.0 EUR], remainingContract = And Zero (Timed (MkDate "2026-12-24") (One EUR))}
