@@ -13,12 +13,21 @@ data Car = MkCar {
 
 -- data Maybe a = Just a | Nothing
 
-mkCar :: String -> Integer -> Maybe Car
+data Validated a =
+    Valid a
+  | Invalid [String] -- Fehlermeldungen
+  deriving Show
+
+mkCar :: String -> Integer -> Validated Car
 mkCar l s =
-    if length licensePlate < 2
-    then Nothing
-    if length licensePlate > 14
-    then Nothing
-    if seatCount < 2
-    then Nothing
-    else Just (MkCar l s)
+    if length l < 2
+    then if s < 2 
+         then Invalid ["license plate too short", "seat count too low"]
+         else Invalid ["license plate too short"]
+    else if length l > 14
+    then if s < 2
+         then Invalid ["license plate too long", "seat count too low"]
+         else Invalid ["license plate too long"]
+    else if s < 2
+    then Invalid ["seat count too low"]
+    else Valid (MkCar l s)
