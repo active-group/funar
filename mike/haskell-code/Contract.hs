@@ -129,17 +129,19 @@ instance Monoid EvaluatePaymentResult where
 -- Semantik
 -- Zahlungen bis zum Datum, "heute"
 evaluatePayment :: Contract -> Date -> EvaluatePaymentResult
-evaluatePayment Zero _ =
-  MkEvaluatePaymentResult mempty mempty -- [] Zero
+evaluatePayment Zero _ = mempty
+  -- MkEvaluatePaymentResult mempty mempty -- [] Zero
 evaluatePayment (One currency) date =
   MkEvaluatePaymentResult [MkPayment date Long 1 currency] Zero
 evaluatePayment (Multiple amount contract) date =
   let MkEvaluatePaymentResult resultPayments resultRemainingContract = evaluatePayment contract date
    in MkEvaluatePaymentResult (map (multiplyPayment amount) resultPayments) (Multiple amount resultRemainingContract)
 evaluatePayment (And contract1 contract2) date =
-  let MkEvaluatePaymentResult p1 c1 = (evaluatePayment contract1 date)
-      MkEvaluatePaymentResult p2 c2 = (evaluatePayment contract2 date)
-   in MkEvaluatePaymentResult (p1 <> p2) (c1 <> c2) -- (p1 ++ p2) (and c1 c2)
+--  let MkEvaluatePaymentResult p1 c1 = (evaluatePayment contract1 date)
+--      MkEvaluatePaymentResult p2 c2 = (evaluatePayment contract2 date)
+--   in -- MkEvaluatePaymentResult (p1 <> p2) (c1 <> c2) -- (p1 ++ p2) (and c1 c2)
+--      MkEvaluatePaymentResult p1 c1 <> MkEvaluatePaymentResult p2 c2
+      evaluatePayment contract1 date <> evaluatePayment contract2 date
 evaluatePayment (Timed contractDate contract) date =
   if before contractDate date
     then evaluatePayment contract date
