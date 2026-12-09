@@ -25,7 +25,7 @@ instance Functor Validated where
     fmap f (Invalid errors) = Invalid errors
 
 mkCar :: String -> Integer -> Validated Car
-mkCar l s = validatedMap MkCar (validateLicensePlate l) (validateSeatCount s)
+mkCar l s = validatedMap2 MkCar (validateLicensePlate l) (validateSeatCount s)
 
     {-
     if length l < 2
@@ -57,11 +57,11 @@ validateLicensePlate l =
     else Invalid ["license plate has wrong length"]
 
 -- fmap :: (a -> b) -> f a -> f b
-validatedMap :: (a -> b -> c) -> Validated a -> Validated b -> Validated c
-validatedMap f (Valid a) (Valid b) = Valid (f a b)
-validatedMap f (Valid a) (Invalid errors) = Invalid errors
-validatedMap f (Invalid errors) (Valid b) = Invalid errors
-validatedMap f (Invalid errorsa) (Invalid errorsb) = Invalid (errorsa ++ errorsb)
+validatedMap2 :: (a -> b -> c) -> Validated a -> Validated b -> Validated c
+validatedMap2 f (Valid a) (Valid b) = Valid (f a b)
+validatedMap2 f (Valid a) (Invalid errors) = Invalid errors
+validatedMap2 f (Invalid errors) (Valid b) = Invalid errors
+validatedMap2 f (Invalid errorsa) (Invalid errorsb) = Invalid (errorsa ++ errorsb)
 
 
 mkCar1 :: Integer -> Validated Car1
