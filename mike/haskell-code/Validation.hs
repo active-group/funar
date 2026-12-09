@@ -92,7 +92,7 @@ validateLicensePlate l =
 
 
 mkCar1 :: Integer -> Validated Car1
-mkCar1 s = fmap MkCar1 (validateSeatCount s)
+mkCar1 s = MkCar1 <$> (validateSeatCount s)  -- fmap MkCar1 (validateSeatCount s)
 --    case validateSeatCount s of
 --        Valid s' -> Valid (MkCar1 s')
 --        Invalid errors -> Invalid errors
