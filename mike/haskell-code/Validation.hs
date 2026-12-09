@@ -10,7 +10,8 @@ module Validation where
 data Car = MkCar {
     licensePlate :: String,
     seatCount :: Integer
-}
+ }
+ deriving Show
 
 -- data Maybe a = Just a | Nothing
 
@@ -25,6 +26,10 @@ instance Functor Validated where
     fmap f (Invalid errors) = Invalid errors
 
 mkCar :: String -> Integer -> Validated Car
+
+-- >>> mkCar "" 1
+-- No instance for `Show Car' arising from a use of `evalPrint'
+-- In a stmt of an interactive GHCi command: evalPrint it_amZ6v
 mkCar l s = validatedMap2 MkCar (validateLicensePlate l) (validateSeatCount s)
 
     {-
