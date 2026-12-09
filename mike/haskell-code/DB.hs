@@ -74,6 +74,12 @@ instance Monad DB where
     (>>=) :: DB a -> (a -> DB b) -> DB b
     (>>=) = splice
 
+tieFighter :: Monad f => f (a -> b) -> f a -> f b
+tieFighter ff fa =
+    do f <- ff
+       a <- fa
+       return (f a)
+
 p1 :: DB String
 p1 = Put "Mike" 100 (\() ->
      Get "Mike" (\x ->
