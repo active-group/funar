@@ -269,6 +269,12 @@ listIndex :: Eq a => a -> [a] -> Optional Integer
 
 -- >>> listIndex 2 [3, 4, 5, 2, 1, 0]
 -- Value 3
+-- >>> listIndex Snake [Cat, Dog, Dog, Snake, Cat]
+-- No instance for `Eq Pet' arising from a use of `listIndex'
+-- In the expression: listIndex Snake [Cat, Dog, Dog, Snake, Cat]
+-- In an equation for `it_a6Ma9':
+--     it_a6Ma9 = listIndex Snake [Cat, Dog, Dog, Snake, Cat]
+
 listIndex element [] = None
 listIndex element (x:xs) =
     if x == element
@@ -278,6 +284,7 @@ listIndex element (x:xs) =
            None -> None
 
 -- Typklasse:  ~ Interface
+-- Instanz: Implementierung einer Typklasse
 -- >>> :info Eq
 -- type Eq :: * -> Constraint
 -- class Eq a where
