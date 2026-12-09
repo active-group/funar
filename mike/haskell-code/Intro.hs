@@ -295,3 +295,55 @@ listIndex element (x:xs) =
 -- type Eq :: * -> Constraint
 -- class Eq a where
 --   (==) :: a -> a -> Bool
+
+--- >>> :info Show
+-- type Show :: * -> Constraint
+-- class Show a where
+--   show :: a -> String
+
+-- >>> :info Num
+-- type Num :: * -> Constraint
+-- class Num a where
+--   (+) :: a -> a -> a
+--   (-) :: a -> a -> a
+--   (*) :: a -> a -> a
+--   negate :: a -> a
+--   abs :: a -> a
+--   signum :: a -> a
+--   fromInteger :: Integer -> a
+--   {-# MINIMAL (+), (*), abs, signum, fromInteger, (negate | (-)) #-}
+--   	-- Defined in ‘GHC.Internal.Num’
+-- instance Num Double -- Defined in ‘GHC.Internal.Float’
+-- instance Num Float -- Defined in ‘GHC.Internal.Float’
+-- instance Num Int -- Defined in ‘GHC.Internal.Num’
+-- instance Num Integer -- Defined in ‘GHC.Internal.Num’
+-- instance Num Word -- Defined in ‘GHC.Internal.Num’
+
+bar = {- fromInteger -} 1 + 1.0
+
+-- >>> :info (/)
+-- type Fractional :: * -> Constraint
+-- class Num a => Fractional a where
+--   (/) :: a -> a -> a
+--   ...
+--   	-- Defined in ‘GHC.Internal.Real’
+-- infixl 7 /
+
+-- >>> :info Ord
+-- type Ord :: * -> Constraint
+-- class Eq a => Ord a where
+--   compare :: a -> a -> Ordering
+--   (<) :: a -> a -> Bool
+--   (<=) :: a -> a -> Bool
+--   (>) :: a -> a -> Bool
+--   (>=) :: a -> a -> Bool
+--   max :: a -> a -> a
+--   min :: a -> a -> a
+--   {-# MINIMAL compare | (<=) #-}
+--   	-- Defined in ‘GHC.Classes’
+-- instance Ord Integer -- Defined in ‘GHC.Num.Integer’
+-- instance Ord Bool -- Defined in ‘GHC.Classes’
+-- instance Ord Char -- Defined in ‘GHC.Classes’
+-- instance Ord Double -- Defined in ‘GHC.Classes’
+-- instance Ord Float -- Defined in ‘GHC.Classes’
+-- instance Ord Int -- Defined in ‘GHC.Classes’
