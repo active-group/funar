@@ -1,6 +1,8 @@
 {-# LANGUAGE InstanceSigs #-}
 module Intro where
 
+import Prelude hiding (Semigroup, Monoid)
+
 x :: Integer
 x = 23 + 42
 
@@ -352,3 +354,15 @@ bar = {- fromInteger -} 1 + 1.0
 -- - alle sinnvollen Typklassen gibt's schon
 -- - domänenunabhängig
 -- - am besten aus der Mathematik
+
+-- Algebra:
+
+-- Menge / Typ a
+-- Operationen auf a
+-- Gesetze
+
+-- Halbgruppe
+-- Typ a
+-- op :: a -> a -> a
+-- Assoziativität
+-- op x (op y z) == op (op x y) z
