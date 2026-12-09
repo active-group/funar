@@ -47,6 +47,12 @@ validateSeatCount s =
     then Invalid ["seat count too low"]
     else Valid s
 
+validateLicensePlate :: String -> Validated String
+validateLicensePlate l =
+    if length l >= 2 && length l <= 14
+    then Valid l
+    else Invalid ["license plate has wrong length"]
+
 mkCar1 :: Integer -> Validated Car1
 mkCar1 s = fmap MkCar1 (validateSeatCount s)
 --    case validateSeatCount s of
