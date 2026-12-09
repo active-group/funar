@@ -85,7 +85,7 @@ p1' = splice (put "Mike" 100) (\() ->
       Return (show (x+y))))))
 
 p1'' :: DB String
-p1'' = do put "Mike" 100  -- syntaktischer Zucker <<=
+p1'' = do put "Mike" 100  -- syntaktischer Zucker >>=
           x <- get "Mike"
           put "Mike" (x+1)
           y <- get "Mike"
