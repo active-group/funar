@@ -1,3 +1,4 @@
+{-# LANGUAGE InstanceSigs #-}
 module Validation where
 
 -- "Make illegal states unrepresentable." -- Yaron Minsky
@@ -18,6 +19,11 @@ data Validated a =
   | Invalid [String] -- Fehlermeldungen
   deriving Show
 
+instance Functor Validated where
+    fmap :: (a -> b) -> Validated a -> Validated b
+    fmap f (Valid a) = (Valid (f a))
+    fmap f (Invalid errors) = Invalid errors
+
 mkCar :: String -> Integer -> Validated Car
 mkCar l s =
     if length l < 2
@@ -31,3 +37,18 @@ mkCar l s =
     else if s < 2
     then Invalid ["seat count too low"]
     else Valid (MkCar l s)
+
+data Car1 = MkCar1 { seatCount1 :: Integer}
+  deriving Show
+
+validateSeatCount :: Integer -> Validated Integer
+validateSeatCount s =
+    if s < 2
+    then Invalid ["seat count too low"]
+    else Valid s
+
+mkCar1 :: Integer -> Validated Car1
+mkCar1 s = fmap MkCar1 (validateSeatCount s)
+--    case validateSeatCount s of
+--        Valid s' -> Valid (MkCar1 s')
+--        Invalid errors -> Invalid errors
