@@ -145,4 +145,4 @@ multiplyPayment factor (MkPayment date direction amount currency) = (MkPayment d
 c7 = And (One EUR) (Timed xmas (One EUR))
 
 -- >>> evaluatePayment c7 today
--- MkEvaluatePaymentResult {payments = [MkPayment (MkDate "2026-12-08") Long 1.0 EUR], remainingContract = And Zero (Timed (MkDate "2026-12-24") (One EUR))}
+-- MkEvaluatePaymentResult {payments = [MkPayment (MkDate "2026-12-08") Long 1.0 EUR], remainingContract = Timed (MkDate "2026-12-24") (One EUR)}
