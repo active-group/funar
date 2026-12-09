@@ -277,6 +277,7 @@ listIndex element (x:xs) =
            Value index -> Value (index + 1)
            None -> None
 
+-- Typklasse:  ~ Interface
 -- >>> :info Eq
 -- type Eq :: * -> Constraint
 -- class Eq a where
