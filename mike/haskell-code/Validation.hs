@@ -25,7 +25,9 @@ instance Functor Validated where
     fmap f (Invalid errors) = Invalid errors
 
 mkCar :: String -> Integer -> Validated Car
-mkCar l s =
+mkCar l s = validatedMap MkCar (validateLicensePlate l) (validateSeatCount s)
+
+    {-
     if length l < 2
     then if s < 2 
          then Invalid ["license plate too short", "seat count too low"]
@@ -37,6 +39,7 @@ mkCar l s =
     else if s < 2
     then Invalid ["seat count too low"]
     else Valid (MkCar l s)
+-}
 
 data Car1 = MkCar1 { seatCount1 :: Integer}
   deriving Show
