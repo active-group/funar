@@ -1,6 +1,8 @@
+{-# LANGUAGE InstanceSigs #-}
 module Contract where
 
 import Prelude hiding (and)
+import Control.Parallel.Strategies (Eval)
 
 {-
 Einfaches Beispiel:
@@ -62,6 +64,14 @@ and Zero c = c
 and c Zero = c
 and c1 c2 = And c1 c2
 
+instance Semigroup Contract where
+    (<>) :: Contract -> Contract -> Contract
+    (<>) = and
+
+instance Monoid Contract where
+    mempty :: Contract
+    mempty = Zero
+
 -- "Ich bekomme 1E jetzt."
 c1 :: Contract
 c1 = One EUR
@@ -105,11 +115,22 @@ data EvaluatePaymentResult = MkEvaluatePaymentResult
   }
   deriving (Show)
 
+instance Semigroup EvaluatePaymentResult where
+    (<>) :: EvaluatePaymentResult -> EvaluatePaymentResult -> EvaluatePaymentResult
+    (<>) (MkEvaluatePaymentResult payments1 remainingContract1)
+         (MkEvaluatePaymentResult payments2 remainingContract2) =
+            MkEvaluatePaymentResult (payments1 <> payments2) 
+                                    (remainingContract1 <> remainingContract2)
+
+instance Monoid EvaluatePaymentResult where
+    mempty :: EvaluatePaymentResult
+    mempty = MkEvaluatePaymentResult mempty mempty                    
+
 -- Semantik
 -- Zahlungen bis zum Datum, "heute"
 evaluatePayment :: Contract -> Date -> EvaluatePaymentResult
 evaluatePayment Zero _ =
-  MkEvaluatePaymentResult [] Zero
+  MkEvaluatePaymentResult mempty mempty -- [] Zero
 evaluatePayment (One currency) date =
   MkEvaluatePaymentResult [MkPayment date Long 1 currency] Zero
 evaluatePayment (Multiple amount contract) date =
@@ -118,7 +139,7 @@ evaluatePayment (Multiple amount contract) date =
 evaluatePayment (And contract1 contract2) date =
   let MkEvaluatePaymentResult p1 c1 = (evaluatePayment contract1 date)
       MkEvaluatePaymentResult p2 c2 = (evaluatePayment contract2 date)
-   in MkEvaluatePaymentResult (p1 ++ p2) (and c1 c2)
+   in MkEvaluatePaymentResult (p1 <> p2) (c1 <> c2) -- (p1 ++ p2) (and c1 c2)
 evaluatePayment (Timed contractDate contract) date =
   if before contractDate date
     then evaluatePayment contract date
