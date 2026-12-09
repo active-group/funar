@@ -25,11 +25,41 @@ instance Functor Validated where
     fmap f (Valid a) = (Valid (f a))
     fmap f (Invalid errors) = Invalid errors
 
+-- >>> :info Applicative
+-- type Applicative :: (* -> *) -> Constraint
+-- class Functor f => Applicative f where
+--   pure :: a -> f a
+--   (<*>) :: f (a -> b) -> f a -> f b
+
+instance Applicative Validated where
+    pure :: a -> Validated a
+    pure a = Valid a
+    (<*>) :: Validated (a -> b) -> Validated a -> Validated b
+    (<*>) (Valid f) (Valid a) = Valid (f a)
+    (<*>) (Valid f) (Invalid errors) = Invalid errors
+    (<*>) (Invalid errors) (Valid a) = Invalid errors
+    (<*>) (Invalid errorsf) (Invalid errorsa) = Invalid (errorsf ++ errorsa)
+
+-- fmap :: (a -> b) -> f a -> f b
+validatedMap2 :: (a -> b -> c) -> Validated a -> Validated b -> Validated c
+validatedMap2 f (Valid a) (Valid b) = Valid (f a b)
+validatedMap2 f (Valid a) (Invalid errors) = Invalid errors
+validatedMap2 f (Invalid errors) (Valid b) = Invalid errors
+validatedMap2 f (Invalid errorsa) (Invalid errorsb) = Invalid (errorsa ++ errorsb)
+
+fmap2 :: Applicative f => (a -> b -> c) -> f a -> f b -> f c
+fmap2 f va vb = f <$> va <*> vb -- fmap f va <*> vb   -- pure f <*> va <*> vb 
+--                ^^^  = fmap
+
+fmap3 :: Applicative f => (a -> b -> c -> d) -> f a -> f b -> f c -> f d
+fmap3 f va vb vc = pure f <*> va <*> vb <*> vc -- f va vb vc
+
 mkCar :: String -> Integer -> Validated Car
 
 -- >>> mkCar "" 1
 -- Invalid ["license plate has wrong length","seat count too low"]
-mkCar l s = validatedMap2 MkCar (validateLicensePlate l) (validateSeatCount s)
+mkCar l s = -- validatedMap2 MkCar (validateLicensePlate l) (validateSeatCount s)
+  MkCar <$> validateLicensePlate l <*> validateSeatCount s
 
     {-
     if length l < 2
@@ -59,13 +89,6 @@ validateLicensePlate l =
     if length l >= 2 && length l <= 14
     then Valid l
     else Invalid ["license plate has wrong length"]
-
--- fmap :: (a -> b) -> f a -> f b
-validatedMap2 :: (a -> b -> c) -> Validated a -> Validated b -> Validated c
-validatedMap2 f (Valid a) (Valid b) = Valid (f a b)
-validatedMap2 f (Valid a) (Invalid errors) = Invalid errors
-validatedMap2 f (Invalid errors) (Valid b) = Invalid errors
-validatedMap2 f (Invalid errorsa) (Invalid errorsb) = Invalid (errorsa ++ errorsb)
 
 
 mkCar1 :: Integer -> Validated Car1
