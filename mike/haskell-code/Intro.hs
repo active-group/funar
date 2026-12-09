@@ -416,4 +416,12 @@ monoidFold :: Monoid b => [b] -> b
 -- [1,2,3,4,5,6,7,8,9]
 monoidFold list = listFold op neutral list
 
-instance Monoid (Optional a) where
+instance Semigroup a => Semigroup (Optional a) where
+  op :: Optional a -> Optional a -> Optional a
+  op x None = x
+  op None x = x
+  op (Value a) (Value a') = Value (op a a')
+
+instance Semigroup a => Monoid (Optional a) where
+  neutral :: Optional a
+  neutral = None
