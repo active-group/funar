@@ -91,6 +91,13 @@ p1'' = do put "Mike" 100  -- syntaktischer Zucker >>=
           y <- get "Mike"
           return (show (x+y))
 
+p1''' :: DB String
+p1''' = put "Mike" 100 >>= (\() ->
+        get "Mike" >>= (\x ->
+        put "Mike" (x+1) >>= (\() ->
+        get "Mike" >>= (\y ->
+        return (show (x+y))))))
+
 runDB :: DB a -> Map Key Value -> (a, Map Key Value)
 
 -- >>> runDB p1 Map.empty
