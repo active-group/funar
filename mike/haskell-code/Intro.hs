@@ -256,3 +256,23 @@ listMap f (x:xs) = (f x) : (listMap f xs)
 listFold :: (a -> b -> b) -> b -> [a] -> b
 listFold fun one [] = one
 listFold fun one (x:xs) = fun x (listFold fun one xs) 
+
+data Optional a =
+    Value a
+  | None
+  deriving Show
+
+-- Eq a: Constraint, "Werte von a müssen vergleichbar sein"
+
+-- Index eines Elements in einer Liste finden
+listIndex :: Eq a => a -> [a] -> Optional Integer
+
+-- >>> listIndex 2 [3, 4, 5, 2, 1, 0]
+-- Value 3
+listIndex element [] = None
+listIndex element (x:xs) =
+    if x == element
+    then Value 0
+    else case listIndex element xs of
+           Value index -> Value (index + 1)
+           None -> None
