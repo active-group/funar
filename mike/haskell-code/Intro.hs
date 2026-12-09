@@ -381,3 +381,20 @@ instance Semigroup [b] where
 instance Semigroup Shape where
     op :: Shape -> Shape -> Shape
     op = MkOverlap
+
+data Overrunnable a = MkOverrunnable {
+    runOver :: a -> a
+}
+
+-- Monoid:
+-- Halbgruppe +
+-- neutrales Element
+-- neutral :: a
+-- op neutral x = op x neutral = x
+class Semigroup a => Monoid a where
+     -- op neutral x = op x neutral = x
+     neutral :: a 
+
+instance Monoid [b] where
+    neutral :: [b]
+    neutral = []
