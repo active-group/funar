@@ -1,7 +1,7 @@
 module DB where
 
 import qualified Data.Map.Strict as Map
-import Data.Map.Strict (Map) -- Datentyp
+import Data.Map.Strict (Map, (!)) -- Datentyp, Lookup
 
 {-
 put "Mike" 100
