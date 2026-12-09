@@ -276,3 +276,8 @@ listIndex element (x:xs) =
     else case listIndex element xs of
            Value index -> Value (index + 1)
            None -> None
+
+-- >>> :info Eq
+-- type Eq :: * -> Constraint
+-- class Eq a where
+--   (==) :: a -> a -> Bool
