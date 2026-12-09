@@ -347,3 +347,8 @@ bar = {- fromInteger -} 1 + 1.0
 -- instance Ord Double -- Defined in ‘GHC.Classes’
 -- instance Ord Float -- Defined in ‘GHC.Classes’
 -- instance Ord Int -- Defined in ‘GHC.Classes’
+
+-- Umgang mit Typklassen:
+-- - alle sinnvollen Typklassen gibt's schon
+-- - domänenunabhängig
+-- - am besten aus der Mathematik
