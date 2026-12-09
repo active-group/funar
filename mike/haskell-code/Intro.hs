@@ -273,6 +273,18 @@ data Optional a =
   | None
   deriving Show
 
+optionalMap :: (a -> b) -> Optional a -> Optional b
+optionalMap f (Value a) = Value (f a)
+optionalMap f None = None
+
+-- >>> :info Functor
+-- type Functor :: (* -> *) -> Constraint
+-- class Functor f where
+--   fmap :: (a -> b) -> f a -> f b
+instance Functor Optional where
+    fmap :: (a -> b) -> Optional a -> Optional b
+    fmap = optionalMap
+
 -- Eq a: Constraint, "Werte von a müssen vergleichbar sein"
 
 -- Index eines Elements in einer Liste finden
@@ -287,9 +299,13 @@ listIndex element [] = None
 listIndex element (x:xs) =
     if x == element
     then Value 0
-    else case listIndex element xs of
+--     else fmap (\index -> index + 1) (listIndex element xs) 
+    else fmap (+1) (listIndex element xs)
+        
+        {- case listIndex element xs of
            Value index -> Value (index + 1)
-           None -> None
+           None -> None -}
+
 
 -- Typklasse:  ~ Interface
 -- Instanz: Implementierung einer Typklasse
