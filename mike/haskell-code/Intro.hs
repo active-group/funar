@@ -366,3 +366,18 @@ bar = {- fromInteger -} 1 + 1.0
 -- op :: a -> a -> a
 -- Assoziativität
 -- op x (op y z) == op (op x y) z
+
+class Semigroup a where
+    -- op x (op y z) == op (op x y) z
+    op :: a -> a -> a
+
+instance Semigroup [b] where
+    op :: [b] -> [b] -> [b]
+    op = (++)
+
+-- >>> op [1,2,3] [4,5,6]
+-- [1,2,3,4,5,6]
+
+instance Semigroup Shape where
+    op :: Shape -> Shape -> Shape
+    op = MkOverlap
