@@ -91,6 +91,46 @@ data Direction = Long | Short
 data Payment = MkPayment Date Direction Amount Currency
   deriving Show
 
+data EvaluatePaymentResult = MkEvaluatePaymentResult
+  { payments :: [Payment],
+    remainingContract :: Contract
+  }
+  deriving (Show)
+
 -- Semantik
 -- Zahlungen bis zum Datum, "heute"
-semantics :: Contract -> Date -> ([Payment], Contract)
+evaluatePayment :: Contract -> Date -> EvaluatePaymentResult
+evaluatePayment Zero _ =
+  MkEvaluatePaymentResult [] Zero
+evaluatePayment (One currency) date =
+  MkEvaluatePaymentResult [MkPayment date Long 1 currency] Zero
+evaluatePayment (Multiple amount contract) date =
+  let MkEvaluatePaymentResult resultPayments resultRemainingContract = evaluatePayment contract date
+   in MkEvaluatePaymentResult (map (multiplyPayment amount) resultPayments) (Multiple amount resultRemainingContract)
+evaluatePayment (And contract1 contract2) date =
+  let MkEvaluatePaymentResult p1 c1 = (evaluatePayment contract1 date)
+      MkEvaluatePaymentResult p2 c2 = (evaluatePayment contract2 date)
+   in MkEvaluatePaymentResult (p1 ++ p2) (And c1 c2)
+evaluatePayment (Timed contractDate contract) date =
+  if before contractDate date
+    then evaluatePayment contract date
+    else MkEvaluatePaymentResult [] (Timed contractDate contract)
+evaluatePayment (Inverse contract) date =
+  let MkEvaluatePaymentResult p c = evaluatePayment contract date
+   in MkEvaluatePaymentResult (map inversePayment p) (Inverse c)
+
+inversePayment :: Payment -> Payment
+inversePayment (MkPayment date direction amount currency) =
+  case direction of
+    Long -> MkPayment date Short amount currency
+    Short -> MkPayment date Long amount currency
+
+multiplyPayment :: Double -> Payment -> Payment
+multiplyPayment factor (MkPayment date direction amount currency) = (MkPayment date direction (amount * factor) currency)
+
+-- >>> evaluatePayment (Multiple 100 (One EUR)) today
+-- MkEvaluatePaymentResult {payments = [MkPayment (MkDate "2026-12-08") Long 100.0 EUR], remainingContract = Multiple 100.0 Zero}
+
+-- >>> evaluatePayment (Timed xmas (Multiple 100 (One EUR))) today
+-- MkEvaluatePaymentResult {payments = [], remainingContract = Timed (MkDate "2026-12-24") (Multiple 100.0 (One EUR))}
+
