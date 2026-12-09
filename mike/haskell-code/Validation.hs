@@ -53,6 +53,14 @@ validateLicensePlate l =
     then Valid l
     else Invalid ["license plate has wrong length"]
 
+-- fmap :: (a -> b) -> f a -> f b
+validatedMap :: (a -> b -> c) -> Validated a -> Validated b -> Validated c
+validatedMap f (Valid a) (Valid b) = Valid (f a b)
+validatedMap f (Valid a) (Invalid errors) = Invalid errors
+validatedMap f (Invalid errors) (Valid b) = Invalid errors
+validatedMap f (Invalid errorsa) (Invalid errorsb) = Invalid (errorsa ++ errorsb)
+
+
 mkCar1 :: Integer -> Validated Car1
 mkCar1 s = fmap MkCar1 (validateSeatCount s)
 --    case validateSeatCount s of
