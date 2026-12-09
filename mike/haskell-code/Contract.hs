@@ -56,7 +56,11 @@ data Contract =
   | Inverse Contract
   deriving Show
 
-
+-- "smart constructor"
+and :: Contract -> Contract -> Contract
+and Zero c = c
+and c Zero = c
+and c1 c2 = And c1 c2
 
 -- "Ich bekomme 1E jetzt."
 c1 :: Contract
