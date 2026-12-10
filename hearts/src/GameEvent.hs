@@ -84,7 +84,13 @@ instance Monad Game where
   (>>=) (RecordEvent event cont) next =
     RecordEvent event (\x -> cont x >>= next)
   (>>=) (IsCardValid player card cont) next =
-    IsCardValid player card (\x -> cont x >>= next)
+    IsCardValid player card (\x -> cont x >>= next) 
+  (>>=) (IsTurnComplete cont) next =
+    IsTurnComplete (\x -> cont x >>= next)
+  (>>=) (IsGameEnded cont) next =
+    IsGameEnded (\x -> cont x >>= next)
+  (>>=) (GetNextPlayer player cont) next =
+    GetNextPlayer player (\x -> cont x >>= next)
   (>>=) (Return result) next = next result
 
 -- Ereignisse eines Befehls ermitteln
