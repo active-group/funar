@@ -179,3 +179,48 @@ addTrickToPile playerPiles player trick =
 
 dealHand :: Player -> Hand -> PlayerHands -> PlayerHands
 dealHand player hand hands = Map.insert player hand hands
+
+-- Ein Event verarbeiten, Auswirkung auf TableState
+processEvent :: GameEvent -> TableState -> TableState
+processEvent (HandDealt player hand) state =
+  state {
+    tableStateHands = dealHand player hand (tableStateHands state)
+  }
+processEvent (PlayerTurnChanged player) state =
+  state {
+    tableStateCurrentPlayer = player
+  }
+processEvent (ValidCardPlayed player card) state =
+  state {
+    tableStateHands = playCard (tableStateHands state) player card,
+    tableStateTrick = addToTrick player card (tableStateTrick state)
+  }
+
+processEvent (TrickTaken player trick) state = 
+  state {
+    tableStateTrick = emptyTrick,
+    tableStatePiles = addTrickToPile (tableStatePiles state) player trick
+  }
+processEvent (InvalidCardAttempted player card) state = state
+processEvent (GameEnded player) state = state
+
+-- Konvention: Erfolg/fertig = Right, Mißerfolg/noch nicht fertig = Left
+-- data Either l r = Left l | Right r
+
+runTable :: Game a -> (TableState, [GameEvent]) -> (a, TableState, [GameEvent])
+--                                 ^^^^^^^^^^^ Akkumulator umgekehrte Reihenfolge
+runTable (RecordEvent event cont) (state, revents) =
+  let newState = processEvent event state
+  in runTable (cont ()) (newState, event:revents)
+runTable (GetCommand cont) (state, revents) = (cont, state, reverse revents)
+runTable (IsCardValid player card cont) (state, revents) =
+  runTable (cont (playValid state player card)) (state, revents)
+runTable (IsTurnComplete cont) (state, revents) =
+  runTable (cont (fmap swapTuple (roundOverTrick state))) (state, revents)
+runTable (IsGameEnded cont) (state, revents) =
+  runTable (cont (gameOver state)) (state, revents)
+runTable (GetNextPlayer player cont) (state, revents) =
+  runTable (cont (playerAfter state player)) (state, revents)
+runTable (Return result) (state, revents) = (result, state, reverse revents)
+
+swapTuple (a, b) = (b, a)
