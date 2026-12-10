@@ -53,6 +53,9 @@ data GameCommand
 data Game a =
      RecordEvent GameEvent (() -> Game a)
    | IsCardValid Player Card (Bool -> Game a)
+   | RoundOverTrick (Maybe (Trick, Player) -> Game a)
+   | PlayerAfter Player (Player -> Game a)
+   | GameOver (Maybe Player -> Game a)
    | Return a
 
 recordEventM :: GameEvent -> Game ()
@@ -60,6 +63,15 @@ recordEventM event = RecordEvent event Return
 
 isCardValidM :: Player -> Card -> Game Bool
 isCardValidM player card = IsCardValid player card Return
+
+roundOverTrickM :: Game (Maybe (Trick, Player))
+roundOverTrickM = RoundOverTrick Return
+
+playerAfterM :: Player -> Game Player
+playerAfterM player = PlayerAfter player Return
+
+gameOverM :: Game (Maybe Player)
+gameOverM = GameOver Return
 
 instance Functor Game where
 
@@ -73,6 +85,12 @@ instance Monad Game where
         RecordEvent event (\x -> cont x >>= next)
     (>>=) (IsCardValid player card cont) next =
         IsCardValid player card (\x -> cont x >>= next)
+    (>>=) (RoundOverTrick cont) next =
+        RoundOverTrick ( \over -> cont over >>= next)
+    (>>=) (PlayerAfter player cont) next =
+        PlayerAfter player (\player -> cont player >>= next)
+    (>>=) (GameOver cont) next =
+        GameOver ( \won -> cont won >>= next)
     (>>=) (Return result) next = next result
 
 -- Ereignisse eines Befehls ermitteln
@@ -90,7 +108,23 @@ tableProcessCommandM (PlayCard player card) =
        if valid
        then
         do recordEventM (ValidCardPlayed player card)
-           _
+           roundOverTrick <- roundOverTrickM
+           case roundOverTrick of
+              Just (trick, trickTaker) ->
+                do recordEventM (TrickTaken trickTaker trick)
+                   over <- gameOverM
+                   case over of
+                     Just winner ->
+                       do recordEventM (GameEnded winner)
+                          return (Just winner)
+                     Nothing ->
+                       do recordEventM (PlayerTurnChanged trickTaker)
+                          return Nothing
+              Nothing ->
+                do nextPlayer <- playerAfterM player
+                   recordEventM (PlayerTurnChanged nextPlayer)
+                   return Nothing
+
        else 
         do recordEventM (InvalidCardAttempted player card)
            return Nothing
