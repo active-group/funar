@@ -207,12 +207,15 @@ processEvent (GameEnded player) state = state
 -- Konvention: Erfolg/fertig = Right, Mißerfolg/noch nicht fertig = Left
 -- data Either l r = Left l | Right r
 
-runTable :: Game a -> (TableState, [GameEvent]) -> (a, TableState, [GameEvent])
 --                                 ^^^^^^^^^^^ Akkumulator umgekehrte Reihenfolge
+runTable :: Game a -> (TableState, [GameEvent]) -> 
+   (Either (GameCommand -> Game a) a, 
+   TableState,
+   [GameEvent])
 runTable (RecordEvent event cont) (state, revents) =
   let newState = processEvent event state
   in runTable (cont ()) (newState, event:revents)
-runTable (GetCommand cont) (state, revents) = (cont, state, reverse revents)
+runTable (GetCommand cont) (state, revents) = (Left cont, state, reverse revents)
 runTable (IsCardValid player card cont) (state, revents) =
   runTable (cont (playValid state player card)) (state, revents)
 runTable (IsTurnComplete cont) (state, revents) =
@@ -221,6 +224,6 @@ runTable (IsGameEnded cont) (state, revents) =
   runTable (cont (gameOver state)) (state, revents)
 runTable (GetNextPlayer player cont) (state, revents) =
   runTable (cont (playerAfter state player)) (state, revents)
-runTable (Return result) (state, revents) = (result, state, reverse revents)
+runTable (Return result) (state, revents) = (Right result, state, reverse revents)
 
 swapTuple (a, b) = (b, a)
