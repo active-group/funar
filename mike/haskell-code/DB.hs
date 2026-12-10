@@ -79,6 +79,12 @@ instance Monad [] where
     (>>=) :: [a] -> (a -> [b]) -> [b]
 -}
 
+-- >>> [1,2,3] >>= (\x -> [x, x+1, x*2])
+-- [1,2,2,2,3,4,3,4,6]
+
+-- >>> map (\x -> [x, x+1, x*2]) [1,2,3]
+-- [[1,2,2],[2,3,4],[3,4,6]]
+
 tieFighter :: Monad f => f (a -> b) -> f a -> f b
 tieFighter ff fa =
     do f <- ff
