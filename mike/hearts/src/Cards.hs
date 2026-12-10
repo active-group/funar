@@ -38,6 +38,9 @@ allRanks = [Two, Three, Four, Five, Six, Seven, Eight, Nine, Ten,
 data Card = Card { suit :: Suit, rank :: Rank }
   deriving (Show, Eq, Ord)
 
+-- >>> Card Spades Two < Card Hearts Ace
+-- True
+
 -- | Kreuzprodukt aus zwei Listen
 -- >>> cartesianProduct [1,2,3] [4,5,6]
 -- [(1,4),(1,5),(1,6),(2,4),(2,5),(2,6),(3,4),(3,5),(3,6)]
@@ -49,7 +52,7 @@ cartesianProduct list1 list2 =
 -- >>> length deck
 -- 52
 deck :: [Card]
-deck = map (uncurry Card) (cartesianProduct allSuits allRanks)
+deck = Card <$> allSuits <*> allRanks -- map (uncurry Card) (cartesianProduct allSuits allRanks)
 
 -- | Karten, die jemand auf der Hand hält
 newtype Hand = Hand { unHand :: Set Card }
