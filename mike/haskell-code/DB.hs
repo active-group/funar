@@ -74,6 +74,11 @@ instance Monad DB where
     (>>=) :: DB a -> (a -> DB b) -> DB b
     (>>=) = splice
 
+{-
+instance Monad [] where
+    (>>=) :: [a] -> (a -> [b]) -> [b]
+-}
+
 tieFighter :: Monad f => f (a -> b) -> f a -> f b
 tieFighter ff fa =
     do f <- ff
