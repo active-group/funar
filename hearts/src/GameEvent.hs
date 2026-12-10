@@ -52,6 +52,7 @@ data GameCommand
 -- Monade für den Spielablauf / Spielregeln
 data Game a
   = RecordEvent GameEvent (() -> Game a)
+  | GetCommand (GameCommand -> Game a)
   | IsCardValid Player Card (Bool -> Game a)
   | IsTurnComplete (Maybe (Player, Trick) -> Game a)
   | IsGameEnded (Maybe Player -> Game a)
@@ -138,3 +139,11 @@ tableProcessCommandM (PlayCard player card) =
       else do
         recordEventM (InvalidCardAttempted player card)
         return Nothing
+
+-- Gesamtes Spiel bis zum Gewinner
+tableLoopM :: GameCommand -> Game Player
+tableLoopM command =
+    do maybeWinner <- tableProcessCommandM command
+       case maybeWinner of
+        Nothing -> GetCommand tableLoopM
+        Just winner -> return winner
